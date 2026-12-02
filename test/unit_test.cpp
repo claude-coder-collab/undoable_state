@@ -7,7 +7,7 @@ struct TestState
     int x{ 0 };
     int y{ 0 };
 
-    bool operator<=>(const TestState& other) const = default;
+    bool operator==(const TestState& other) const = default;
 };
 
 int test_stack()
@@ -36,7 +36,7 @@ int test_stack()
             return {};
         });
 
-        if (state.numAvailableUndos() != std::min(static_cast<size_t>(i), 62ul))
+        if (state.numAvailableUndos() != std::min(static_cast<size_t>(i), 62uz))
             return -1;
 
         if (state.getCurrent() != TestState{ i, 0 })
@@ -59,7 +59,7 @@ int test_stack()
     if (state.getCurrent() != TestState{ 64, 0 })
         return -1;
 
-    if (state.numAvailableUndos() != 62ul)
+    if (state.numAvailableUndos() != 62uz)
         return -1;
 
     if (!state.canUndo())
@@ -102,10 +102,10 @@ int test_stack()
         if (!state.canRedo())
             return -1;
 
-        if (state.numAvailableRedos() != 62ul)
+        if (state.numAvailableRedos() != 62uz)
             return -1;
 
-        if (state.numAvailableUndos() != 0ul)
+        if (state.numAvailableUndos() != 0uz)
             return -1;
 
         if (state->x != 1)
@@ -113,7 +113,7 @@ int test_stack()
     }
 
     // Redo back to the present
-    for (auto i = 1ul; i < 62; ++i)
+    for (auto i = 1uz; i < 62; ++i)
     {
         auto result = state.redo();
 
@@ -145,10 +145,10 @@ int test_stack()
         if (state.canRedo())
             return -1;
 
-        if (state.numAvailableRedos() != 0ul)
+        if (state.numAvailableRedos() != 0uz)
             return -1;
 
-        if (state.numAvailableUndos() != 62ul)
+        if (state.numAvailableUndos() != 62uz)
             return -1;
     }
 
@@ -165,10 +165,10 @@ int test_stack()
         if (state.canRedo())
             return -1;
 
-        if (state.numAvailableRedos() != 0ul)
+        if (state.numAvailableRedos() != 0uz)
             return -1;
 
-        if (state.numAvailableUndos() != 62ul)
+        if (state.numAvailableUndos() != 62uz)
             return -1;
     }
 
